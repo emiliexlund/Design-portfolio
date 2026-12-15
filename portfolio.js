@@ -5,25 +5,33 @@ const desktop = matchMedia("(min-width: 900px)");
 
 const mobileToggle = header.querySelector(".menu-toggle");
 
+const projectToggle = header.querySelector(".project-toggle");
+const projectMenu = header.querySelector(".project-menu");
+
 function closeMenu() {
   mobileToggle.setAttribute("aria-expanded", "false");
+  projectToggle.setAttribute("aria-expanded", "false");
 }
 
-mobileToggle.addEventListener("click", () => {
-  const open = mobileToggle.getAttribute("aria-expanded") === "true";
-  mobileToggle.setAttribute("aria-expanded", String(!open));
-});
+for (const toggle of [mobileToggle, projectToggle]) {
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+  });
+}
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && mobileToggle.getAttribute("aria-expanded") === "true") {
+  const toggle = desktop.matches ? projectToggle : mobileToggle;
+  if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
     closeMenu();
-    mobileToggle.focus();
+    toggle.focus();
   }
 });
 
 for (const event of ["click", "focusin"]) {
   document.addEventListener(event, e => {
-    if (!header.contains(e.target)) closeMenu();
+    const menu = desktop.matches ? projectMenu : header;
+    if (!menu.contains(e.target)) closeMenu();
   });
 }
 window.addEventListener("pageshow", closeMenu);

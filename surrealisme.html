@@ -34,11 +34,16 @@
     <button class="menu-toggle mobile" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
     <nav id="menu" aria-label="Hovedmenu">
       <a class="mobile" href="index.html">Forside</a>
-      <a href="projekter.html">Projekter</a>
-      <a class="mobile" href="theitalian.html">Theitalian</a>
-      <a class="mobile" href="surrealisme.html">Surrealisme</a>
-      <a class="mobile" href="dmju.html">DMJU</a>
-      <a class="mobile" href="video.html">Videoteaser</a>
+      <div class="project-menu">
+        <button class="project-toggle desktop" type="button" aria-expanded="false" aria-controls="project-links">Projekter</button>
+        <div id="project-links">
+          <a href="projekter.html"><span class="mobile">Projekter</span><span class="desktop">Alle projekter</span></a>
+          <a href="theitalian.html"><span class="mobile">Theitalian</span><span class="desktop">Menukort</span></a>
+          <a href="surrealisme.html">Surrealisme</a>
+          <a href="dmju.html">DMJU</a>
+          <a href="video.html"><span class="mobile">Videoteaser</span><span class="desktop">Video</span></a>
+        </div>
+      </div>
       <a href="om-mig.html">Om Mig</a>
     </nav>
   </header>
