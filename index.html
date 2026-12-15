@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emilie Lund Jensen</title>
+  <link rel="icon" href="images/logo.png">
+  <script>
+    // Chrome blokerer font-preload, når HTML-filen åbnes direkte fra disken.
+    if (location.protocol !== "file:") {
+      const fonts = ["nanum-myeongjo-latin-400", "montserrat-latin-400"];
+      if (matchMedia("(min-width: 900px)").matches) fonts.unshift("nanum-myeongjo-latin-700");
+      fonts.push("nanum-myeongjo-latin-800");
+      for (const font of fonts) {
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "font";
+        link.crossOrigin = "anonymous";
+        link.href = "fonts/" + font + "-normal.woff2";
+        document.head.append(link);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body class="index">
+  <header>
+    <a href="index.html" class="brand" aria-label="Forside">
+      <picture>
+        <source media="(min-width: 900px)" srcset="images/image36.png">
+        <img src="images/logo.png" alt="Emilie Lund Jensen">
+      </picture>
+    </a>
+    <button class="menu-toggle mobile" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
+    <nav id="menu" aria-label="Hovedmenu">
+      <a class="mobile" href="index.html">Forside</a>
+      <a href="projekter.html">Projekter</a>
+      <a class="mobile" href="theitalian.html">Theitalian</a>
+      <a class="mobile" href="surrealisme.html">Surrealisme</a>
+      <a class="mobile" href="dmju.html">DMJU</a>
+      <a class="mobile" href="video.html">Videoteaser</a>
+      <a href="om-mig.html">Om Mig</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>EMILIE<br>LUND<br>JENSEN</h1>
+      <img class="portrait desktop" src="images/selvprotraet1.png" alt="Emilie Lund Jensen">
+      <img class="edge desktop" src="images/screenshot20261214At1331591.png" alt="">
+    </section>
+    <section class="intro row g-0 align-items-center">
+      <div class="art col" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 900px)" srcset="images/iris.png">
+          <img src="images/7-iris.png" alt="">
+        </picture>
+      </div>
+      <div class="copy col">
+        <h2>Hvem er jeg?</h2>
+        <p class="mobile">Emilie, 22 år, studere multimediedesigner i Køge, på 1. semester</p>
+        <p class="desktop">Jeg hedder Emilie Lund Jensen og læser til multimediedesigner på Zealand. Jeg er nysgerrig og detaljeorienteret og arbejder med visuelle identiteter og webdesign. Jeg kan især godt lide at bygge videre på en idé og give den sit eget udtryk gennem farver, typografi og layout.</p>
+        <a class="pill" href="om-mig.html">Læs mere om mig</a>
+      </div>
+    </section>
+    <section class="intro row g-0 align-items-center">
+      <div class="art col" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 900px)" srcset="images/svaner.png">
+          <img src="images/7-svaner.png" alt="">
+        </picture>
+      </div>
+      <div class="copy col">
+        <h2>Se mit arbejde!</h2>
+        <p class="mobile">Nysgerrig på mit arbejde? Her finder du blot et udkast af hvad jeg har lavet</p>
+        <p class="desktop"><strong>Nysgerrig på, hvad jeg skaber?</strong> Her kan du gå på opdagelse i et udvalg af mine projekter inden for grafisk design og webdesign. Se, hvordan jeg bygger videre på en idé og eksperimenterer med farver, typografi og layout, indtil designet får sit eget præg. Hvert projekt giver et lille indblik i, hvordan jeg tænker og arbejder som designer.</p>
+        <a class="pill" draggable="false" href="projekter.html">Find mine projekter</a>
+      </div>
+    </section>
+    <div class="banner" aria-hidden="true">
+      <div class="logos d-flex align-items-center">
+        <img src="images/pigerneLogo.png" alt="">
+        <img src="images/sksLogo.png" alt="">
+        <img src="images/theItalianLogo.png" alt="">
+        <img src="images/dmjuLogo.png" alt="">
+      </div>
+    </div>
+    <section class="contact">
+      <h2>Skal vi samarbejde?</h2>
+      <p>Har du en idé til et projekt eller lyst til at samarbejde? Du er altid velkommen til at ringe eller sende mig en mail. <br>Jeg glæder mig til at høre fra dig!</p>
+      <div class="details d-flex flex-column">
+        <a href="tel:+4523965343">TLF: 23 96 53 43</a>
+        <a href="mailto:emilielundjensen@gmail.com">emilielundjensen@gmail.com</a>
+      </div>
+      <p>Du er også velkommen til at skrive til mig her!</p>
+      <form action="mailto:emilielundjensen@gmail.com" method="post" enctype="text/plain">
+        <div class="row g-0">
+          <label class="col">Navn<input name="navn" placeholder="Navn" autocomplete="name" required></label>
+          <label class="col">E-mail<input type="email" name="email" placeholder="E-mail" autocomplete="email" required></label>
+        </div>
+        <label>Skriv din besked her<textarea name="besked" placeholder="Din besked her..." required></textarea></label>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <div class="bubbles" aria-hidden="true"></div>
+    <div class="footer-content">
+      <h2 class="mobile">Emilie Lund Jensen</h2>
+      <h2 class="desktop">Skal vi snakke design?</h2>
+      <a href="tel:+4523965343">TLF: 23 96 53 43</a>
+      <a href="mailto:emilielundjensen@gmail.com">emilielundjensen@gmail.com</a>
+      <div class="social d-flex align-items-center">
+        <img class="mobile" src="images/instagram.svg" alt="Instagram">
+        <img src="images/group1.svg" alt="LinkedIn">
+      </div>
+      <nav class="desktop" aria-label="Sidefod">
+        <a href="projekter.html">Projekter</a>
+        <a href="theitalian.html">Menukort</a>
+        <a href="surrealisme.html">Surrealisme</a>
+        <a href="video.html">Video</a>
+        <a href="dmju.html">DMJU</a>
+        <a href="om-mig.html">Om Mig</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

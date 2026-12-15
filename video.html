@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiktiv videoteaser | Emilie Lund Jensen</title>
+  <link rel="icon" href="images/logo.png">
+  <script>
+    // Chrome blokerer font-preload, når HTML-filen åbnes direkte fra disken.
+    if (location.protocol !== "file:") {
+      const fonts = ["nanum-myeongjo-latin-400", "montserrat-latin-400"];
+      if (matchMedia("(min-width: 900px)").matches) fonts.unshift("nanum-myeongjo-latin-700");
+      for (const font of fonts) {
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "font";
+        link.crossOrigin = "anonymous";
+        link.href = "fonts/" + font + "-normal.woff2";
+        document.head.append(link);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body class="video">
+  <header>
+    <a href="index.html" class="brand" aria-label="Forside">
+      <picture>
+        <source media="(min-width: 900px)" srcset="images/image36.png">
+        <img src="images/logo.png" alt="Emilie Lund Jensen">
+      </picture>
+    </a>
+    <button class="menu-toggle mobile" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
+    <nav id="menu" aria-label="Hovedmenu">
+      <a class="mobile" href="index.html">Forside</a>
+      <a href="projekter.html">Projekter</a>
+      <a class="mobile" href="theitalian.html">Theitalian</a>
+      <a class="mobile" href="surrealisme.html">Surrealisme</a>
+      <a class="mobile" href="dmju.html">DMJU</a>
+      <a class="mobile" href="video.html">Videoteaser</a>
+      <a href="om-mig.html">Om Mig</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Fiktiv videoteaser</h1>
+      <p class="task"><span class="mobile">Vi indledte processen med en brainstorm, hvor vi undersøgte forskellige idéer til teaserens koncept og diskuterede, hvordan den skulle bygges op. Vi afsatte en hel dag til optagelserne, så vi havde tid til at afprøve forskellige kameravinkler og sikre, at vi havde tilstrækkeligt materiale til den efterfølgende redigering.<br><br>Redigeringen var en tidskrævende del af processen. Selvom redigeringsprogrammet var nyt for os, lærte vi hurtigt de grundlæggende funktioner at kende. Vi eksperimenterede med farver, lysstyrke og visuelle effekter for at skabe et sammenhængende udtryk. Til sidst valgte vi et musiknummer, der understøttede teaserens stemning og passede til rytmen i klipningen.</span><span class="desktop">Vi indledte processen med en brainstorm, hvor vi undersøgte forskellige idéer til teaserens koncept og diskuterede, hvordan den skulle bygges op. Vi afsatte en hel dag til optagelserne, så vi havde tid til at afprøve forskellige kameravinkler og sikre, at vi havde tilstrækkeligt materiale til den efterfølgende redigering. <br>Redigeringen var en tidskrævende del af processen. Selvom redigerings-programmet var nyt for os, lærte vi hurtigt de grundlæggende funktioner at kende. Vi eksperimenterede med farver, lysstyrke og visuelle effekter for at skabe et sammenhængende udtryk. Til sidst valgte vi et musiknummer, der understøttede teaserens stemning og passede til rytmen i klipningen.</span></p>
+      <div class="drafts">
+        <img src="images/closeup.png" alt="Closeup">
+        <img src="images/pov.png" alt="POV">
+        <img src="images/brainstorm.png" alt="Brainstorm">
+        <img src="images/videoredigering.png" alt="Videoredigering">
+      </div>
+      <section class="role">
+        <h2>Min rolle i gruppearbejdet</h2>
+        <p>Min rolle i det her projekt, var redigeringen. Vi redigerede det hele på min computer, så det var mig der var mest inde over det, og det var også mig der undersøgte hvordan man brugte programmet, og lærte nye ting. Dermed ikke sagt, at de andre ikke gjorde det, for de var også med indenover.</p>
+      </section>
+      <section class="result">
+        <h2>Færdige produkt</h2>
+        <button type="button" class="film" aria-label="Afspil Pigerne"></button>
+        <a href="https://youtu.be/jOV2NfzAHVU" target="_blank" rel="noopener">https://youtu.be/jOV2NfzAHVU</a>
+      </section>
+    </article>
+    <nav class="stepper pill" aria-label="Projektnavigation">
+      <a href="dmju.html" aria-label="Forrige"><img src="images/arrowLeft.svg" alt=""></a>
+      <a href="projekter.html">Projekter</a>
+      <a href="om-mig.html" aria-label="Næste"><img src="images/arrowLeft.svg" alt=""></a>
+    </nav>
+  </main>
+  <footer>
+    <div class="bubbles" aria-hidden="true"></div>
+    <div class="footer-content">
+      <h2 class="mobile">Emilie Lund Jensen</h2>
+      <h2 class="desktop">Skal vi snakke design?</h2>
+      <a href="tel:+4523965343">TLF: 23 96 53 43</a>
+      <a href="mailto:emilielundjensen@gmail.com">emilielundjensen@gmail.com</a>
+      <div class="social d-flex align-items-center">
+        <img class="mobile" src="images/instagram.svg" alt="Instagram">
+        <img src="images/group1.svg" alt="LinkedIn">
+      </div>
+      <nav class="desktop" aria-label="Sidefod">
+        <a href="projekter.html">Projekter</a>
+        <a href="theitalian.html">Menukort</a>
+        <a href="surrealisme.html">Surrealisme</a>
+        <a href="video.html">Video</a>
+        <a href="dmju.html">DMJU</a>
+        <a href="om-mig.html">Om Mig</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

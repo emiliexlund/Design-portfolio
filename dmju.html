@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redesign af DMJU | Emilie Lund Jensen</title>
+  <link rel="icon" href="images/logo.png">
+  <script>
+    // Chrome blokerer font-preload, når HTML-filen åbnes direkte fra disken.
+    if (location.protocol !== "file:") {
+      const fonts = ["nanum-myeongjo-latin-400", "montserrat-latin-400"];
+      if (matchMedia("(min-width: 900px)").matches) fonts.unshift("nanum-myeongjo-latin-700");
+      for (const font of fonts) {
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "font";
+        link.crossOrigin = "anonymous";
+        link.href = "fonts/" + font + "-normal.woff2";
+        document.head.append(link);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body class="dmju">
+  <header>
+    <a href="index.html" class="brand" aria-label="Forside">
+      <picture>
+        <source media="(min-width: 900px)" srcset="images/image36.png">
+        <img src="images/logo.png" alt="Emilie Lund Jensen">
+      </picture>
+    </a>
+    <button class="menu-toggle mobile" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
+    <nav id="menu" aria-label="Hovedmenu">
+      <a class="mobile" href="index.html">Forside</a>
+      <a href="projekter.html">Projekter</a>
+      <a class="mobile" href="theitalian.html">Theitalian</a>
+      <a class="mobile" href="surrealisme.html">Surrealisme</a>
+      <a class="mobile" href="dmju.html">DMJU</a>
+      <a class="mobile" href="video.html">Videoteaser</a>
+      <a href="om-mig.html">Om Mig</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Redesign af DMJU</h1>
+      <p class="task"><span class="mobile">Denne opgave havde fokus på UX-design.<br><br>Vi indledte projektet med research og besøgte en lokal modeljernbaneklub. Gennem besøget og et interview fik vi indblik i, hvem klubbens medlemmer er, og hvordan hverdagen i klubben ser ud. Med afsæt i vores observationer og interviewet udarbejdede vi en persona og en brugerrejse for at konkretisere målgruppens behov og oplevelse af hjemmesiden.<br><br>Herefter gik vi i gang med designprocessen. Som i vores tidligere projekter startede vi med at udarbejde wireframes, hvor vi skitserede sidernes struktur og placeringen af det vigtigste indhold. Wireframesne dannede grundlag for det videre designarbejde.</span><span class="desktop">Denne opgave havde fokus på UX-design.<br><br>Vi indledte projektet med research og besøgte en lokal modeljernbaneklub. Gennem besøget og et interview fik vi indblik i, hvem klubbens medlemmer er, og hvordan hverdagen i klubben ser ud. Med afsæt i vores observationer og interviewet udarbejdede vi en persona og en brugerrejse for at konkretisere  målgruppens behov og oplevelse af hjemmesiden.<br><br>Herefter gik vi i gang med designprocessen. Som i vores tidligere projekter startede vi med at udarbejde wireframes, hvor vi skitserede sidernes struktur og placeringen af det vigtigste indhold. Wireframesne dannede grundlag for det videre designarbejde.</span></p>
+      <div class="drafts">
+        <img src="images/persona.png" alt="persona">
+        <img src="images/wireframes1.png" alt="wireframes 1">
+        <img src="images/wireframes3.png" alt="wireframes 3">
+      </div>
+      <section class="role">
+        <h2>Min rolle i gruppearbejdet</h2>
+        <p>I denne opgave, var mine opgaver mange. Det var mig der var overhovedet og tog styringen. <br>Jeg var med inde over det hele, og tog også en stor tørn på designdelen. Det var også mig der sat koden igang.</p>
+      </section>
+      <section class="result">
+        <h2>Færdige produkt</h2>
+        <img src="images/faerdigForsideDmju.png" alt="Færdig forside dmju">
+        <img src="images/faerdigtProduktAlleSiderDmju.png" alt="Redesign af DMJU">
+      </section>
+    </article>
+    <nav class="stepper pill" aria-label="Projektnavigation">
+      <a href="surrealisme.html" aria-label="Forrige"><img src="images/arrowLeft.svg" alt=""></a>
+      <a href="projekter.html">Projekter</a>
+      <a href="video.html" aria-label="Næste"><img src="images/arrowLeft.svg" alt=""></a>
+    </nav>
+  </main>
+  <footer>
+    <div class="bubbles" aria-hidden="true"></div>
+    <div class="footer-content">
+      <h2 class="mobile">Emilie Lund Jensen</h2>
+      <h2 class="desktop">Skal vi snakke design?</h2>
+      <a href="tel:+4523965343">TLF: 23 96 53 43</a>
+      <a href="mailto:emilielundjensen@gmail.com">emilielundjensen@gmail.com</a>
+      <div class="social d-flex align-items-center">
+        <img class="mobile" src="images/instagram.svg" alt="Instagram">
+        <img src="images/group1.svg" alt="LinkedIn">
+      </div>
+      <nav class="desktop" aria-label="Sidefod">
+        <a href="projekter.html">Projekter</a>
+        <a href="theitalian.html">Menukort</a>
+        <a href="surrealisme.html">Surrealisme</a>
+        <a href="video.html">Video</a>
+        <a href="dmju.html">DMJU</a>
+        <a href="om-mig.html">Om Mig</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

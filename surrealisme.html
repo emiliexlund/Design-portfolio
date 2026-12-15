@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surrealistisk hjemmeside | Emilie Lund Jensen</title>
+  <link rel="icon" href="images/logo.png">
+  <script>
+    // Chrome blokerer font-preload, når HTML-filen åbnes direkte fra disken.
+    if (location.protocol !== "file:") {
+      const fonts = ["nanum-myeongjo-latin-400", "montserrat-latin-400"];
+      if (matchMedia("(min-width: 900px)").matches) fonts.unshift("nanum-myeongjo-latin-700");
+      for (const font of fonts) {
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "font";
+        link.crossOrigin = "anonymous";
+        link.href = "fonts/" + font + "-normal.woff2";
+        document.head.append(link);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body class="surrealisme">
+  <header>
+    <a href="index.html" class="brand" aria-label="Forside">
+      <picture>
+        <source media="(min-width: 900px)" srcset="images/image36.png">
+        <img src="images/logo.png" alt="Emilie Lund Jensen">
+      </picture>
+    </a>
+    <button class="menu-toggle mobile" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
+    <nav id="menu" aria-label="Hovedmenu">
+      <a class="mobile" href="index.html">Forside</a>
+      <a href="projekter.html">Projekter</a>
+      <a class="mobile" href="theitalian.html">Theitalian</a>
+      <a class="mobile" href="surrealisme.html">Surrealisme</a>
+      <a class="mobile" href="dmju.html">DMJU</a>
+      <a class="mobile" href="video.html">Videoteaser</a>
+      <a href="om-mig.html">Om Mig</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Surrealistisk hjemmeside</h1>
+      <p class="task">I denne opgave fik hver gruppe uddelt en stilart, og skulle derefter udarbejde en hjemmeside, der afspejlede stilarten. Vi fik surrealisme<br><br>Vi indledte processen med at undersøge surrealismen og dens forskellige visuelle udtryk. På baggrund af vores research udarbejdede vi hver især et moodboard, som vi brugte til at diskutere, hvilken retning vi ville gå i. Vi valgte at arbejde med realistisk surrealisme og samlede vores visuelle referencer i et fælles moodboard.<br><br>Med afsæt i moodboardet udarbejdede vi flere wireframes for at afprøve forskellige måder at strukturere designet på. Vi kombinerede derefter elementer fra alle wireframene i ét layout, som dannede grundlag for det videre designarbejde.</p>
+      <div class="drafts">
+        <img src="images/4-wireframes1.png" alt="wireframes 1">
+        <img src="images/wirerames2.png" alt="Wireframe 2">
+        <img src="images/4-wireframes3.png" alt="wireframes 3">
+      </div>
+      <section class="role">
+        <h2>Min rolle i gruppearbejdet</h2>
+        <p>Min rolle i gruppearbejdet, var primært designprocessen. Det var mig, der stod for at tilpasse alle siderne, så vi fulgte grid’et, og rette de små detaljer. <br><br>Det var mig der tog føringen på designet, men vi var fælles om at vælge billeder. Vi var generelt fælles om mange af tingene.</p>
+      </section>
+      <section class="result">
+        <h2>Færdige produkt</h2>
+        <img src="images/faerdigForsideSurrealisme.png" alt="færdig forside surrealisme">
+        <img src="images/faerdigProduktAlleSiderSurrealisme.png" alt="Alle sider på den surrealistiske hjemmeside">
+      </section>
+    </article>
+    <nav class="stepper pill" aria-label="Projektnavigation">
+      <a href="theitalian.html" aria-label="Forrige"><img src="images/arrowLeft.svg" alt=""></a>
+      <a href="projekter.html">Projekter</a>
+      <a href="dmju.html" aria-label="Næste"><img src="images/arrowLeft.svg" alt=""></a>
+    </nav>
+  </main>
+  <footer>
+    <div class="bubbles" aria-hidden="true"></div>
+    <div class="footer-content">
+      <h2 class="mobile">Emilie Lund Jensen</h2>
+      <h2 class="desktop">Skal vi snakke design?</h2>
+      <a href="tel:+4523965343">TLF: 23 96 53 43</a>
+      <a href="mailto:emilielundjensen@gmail.com">emilielundjensen@gmail.com</a>
+      <div class="social d-flex align-items-center">
+        <img class="mobile" src="images/instagram.svg" alt="Instagram">
+        <img src="images/group1.svg" alt="LinkedIn">
+      </div>
+      <nav class="desktop" aria-label="Sidefod">
+        <a href="projekter.html">Projekter</a>
+        <a href="theitalian.html">Menukort</a>
+        <a href="surrealisme.html">Surrealisme</a>
+        <a href="video.html">Video</a>
+        <a href="dmju.html">DMJU</a>
+        <a href="om-mig.html">Om Mig</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

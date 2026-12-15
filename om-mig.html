@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hvem er jeg? | Emilie Lund Jensen</title>
+  <link rel="icon" href="images/logo.png">
+  <script>
+    // Chrome blokerer font-preload, når HTML-filen åbnes direkte fra disken.
+    if (location.protocol !== "file:") {
+      const fonts = ["nanum-myeongjo-latin-400", "montserrat-latin-400"];
+      if (matchMedia("(min-width: 900px)").matches) fonts.unshift("nanum-myeongjo-latin-700");
+      for (const font of fonts) {
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "font";
+        link.crossOrigin = "anonymous";
+        link.href = "fonts/" + font + "-normal.woff2";
+        document.head.append(link);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body class="om-mig">
+  <header>
+    <a href="index.html" class="brand" aria-label="Forside">
+      <picture>
+        <source media="(min-width: 900px)" srcset="images/image36.png">
+        <img src="images/logo.png" alt="Emilie Lund Jensen">
+      </picture>
+    </a>
+    <button class="menu-toggle mobile" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
+    <nav id="menu" aria-label="Hovedmenu">
+      <a class="mobile" href="index.html">Forside</a>
+      <a href="projekter.html">Projekter</a>
+      <a class="mobile" href="theitalian.html">Theitalian</a>
+      <a class="mobile" href="surrealisme.html">Surrealisme</a>
+      <a class="mobile" href="dmju.html">DMJU</a>
+      <a class="mobile" href="video.html">Videoteaser</a>
+      <a href="om-mig.html">Om Mig</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Hvem er jeg?</h1>
+    <section class="bio row g-0">
+      <img class="col-12" src="images/selvprotraet.png" alt="Portræt af Emilie Lund Jensen">
+      <p class="col">Jeg hedder Emilie Lund Jensen, og jeg læser til multimediedesigner på Zealand. Jeg er nysgerrig og detaljeorienteret, og jeg kan godt lide at fordybe mig i, hvordan farver, typografi og layout spiller sammen. Det, jeg især holder af ved grafisk design, er at tage en idé og bygge videre på den, indtil den får et visuelt udtryk med sit eget præg.<br><br>På studiet arbejder jeg blandt andet med visuelle identiteter og webdesign. Jeg synes, det er spændende at se, hvor meget en lille ændring i en farve eller skrifttype kan gøre for den måde, man oplever et design på.</p>
+    </section>
+    <section class="process">
+      <h2>Hvordan er min arbejdsproces?</h2>
+      <ul class="row g-0 row-cols-2 row-cols-lg-4">
+        <li class="col">
+          <div class="icon search"><img src="images/search.svg" alt=""></div>
+          <h3>Research</h3>
+          <p>Forståelse af opgaven, målgruppe, research og inspiration</p>
+        </li>
+        <li class="col">
+          <div class="icon edit3"><img src="images/edit3.svg" alt=""></div>
+          <h3>Define</h3>
+          <p>Afgrænsning, og visuel retning (moodboard og styletile)</p>
+        </li>
+        <li class="col">
+          <div class="icon compass"><img src="images/compass.svg" alt=""></div>
+          <h3>Develop</h3>
+          <p>Lo-Fi og Hi-Fi wireframes, prototype i Figma, test og juster</p>
+        </li>
+        <li class="col">
+          <div class="icon box"><img src="images/box.svg" alt=""></div>
+          <h3>Deliver</h3>
+          <p>Fin justeringer, aflevere, retter til og optimere</p>
+        </li>
+      </ul>
+    </section>
+    <section class="software">
+      <h2>Hvilke programmer arbejder jeg i?</h2>
+      <ul class="row g-0 row-cols-3 row-cols-lg-4">
+        <li class="col">
+          <div class="icon figma"><img src="images/figma.png" alt=""></div>
+          <h3>Figma</h3>
+          <p>Prototype<br>Wireframes<br>Webdesign<br>Mock-ups</p>
+        </li>
+        <li class="col">
+          <div class="icon adobeAfterEffects"><img src="images/adobeAfterEffects.png" alt=""></div>
+          <h3>After effects</h3>
+          <p>Video-redigering<br>Motion Graphics (endnu ikke afprøvet)<br>Animation (endnu ikke afprøvet)</p>
+        </li>
+        <li class="col">
+          <div class="icon adobePhotoshop"><img src="images/adobePhotoshop.png" alt=""></div>
+          <h3>Photoshop</h3>
+          <p>Billederedigering<br>Retouchering</p>
+        </li>
+        <li class="col">
+          <div class="icon adobePremierPro"><img src="images/adobePremierPro.png" alt=""></div>
+          <h3>Premier Pro</h3>
+          <p>Endnu ikke afprøvet<br>Video-redigering<br>Lydredigering<br>Farvejustering</p>
+        </li>
+        <li class="col">
+          <div class="icon adobeAudition"><img src="images/adobeAudition.png" alt=""></div>
+          <h3>Audition</h3>
+          <p><span class="desktop">Endnu ikke afprøvet<br></span>Støjreduktion<br>Lydredigering<br>Lydmix</p>
+        </li>
+        <li class="col">
+          <div class="icon adobeIndesign"><img src="images/adobeIndesign.png" alt=""></div>
+          <h3>InDesign</h3>
+          <p>Endnu ikke afprøvet<br>Layout<br>Brochurer<br>Rapporter</p>
+        </li>
+        <li class="col">
+          <div class="icon adobeIllustrator"><img src="images/adobeIllustrator.png" alt=""></div>
+          <h3>Illustrator</h3>
+          <p>Endnu ikke afprøvet<br>Vektorgrafik<br>Logo<br>Illustrationer</p>
+        </li>
+        <li class="col">
+          <div class="icon phpstorm"><img src="images/phpstorm.png" alt=""></div>
+          <h3>PHPStorm</h3>
+          <p>Webudvikling med:<br>HTML<br>CSS<br>Javascript</p>
+        </li>
+        <li class="col">
+          <div class="icon image43"><img src="images/image43.png" alt=""></div>
+          <h3>Chat GPT</h3>
+          <p>Idéudvikling<br>Tekstudkast<br>Feedback<br>Fejlfinde kode<br>Prompt</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <div class="bubbles" aria-hidden="true"></div>
+    <div class="footer-content">
+      <h2 class="mobile">Emilie Lund Jensen</h2>
+      <h2 class="desktop">Skal vi snakke design?</h2>
+      <a href="tel:+4523965343">TLF: 23 96 53 43</a>
+      <a href="mailto:emilielundjensen@gmail.com">emilielundjensen@gmail.com</a>
+      <div class="social d-flex align-items-center">
+        <img class="mobile" src="images/instagram.svg" alt="Instagram">
+        <img src="images/group1.svg" alt="LinkedIn">
+      </div>
+      <nav class="desktop" aria-label="Sidefod">
+        <a href="projekter.html">Projekter</a>
+        <a href="theitalian.html">Menukort</a>
+        <a href="surrealisme.html">Surrealisme</a>
+        <a href="video.html">Video</a>
+        <a href="dmju.html">DMJU</a>
+        <a href="om-mig.html">Om Mig</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

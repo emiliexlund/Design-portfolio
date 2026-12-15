@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mine projekter | Emilie Lund Jensen</title>
+  <link rel="icon" href="images/logo.png">
+  <script>
+    // Chrome blokerer font-preload, når HTML-filen åbnes direkte fra disken.
+    if (location.protocol !== "file:") {
+      const fonts = ["nanum-myeongjo-latin-400", "montserrat-latin-400"];
+      if (matchMedia("(min-width: 900px)").matches) fonts.unshift("nanum-myeongjo-latin-700");
+      for (const font of fonts) {
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "font";
+        link.crossOrigin = "anonymous";
+        link.href = "fonts/" + font + "-normal.woff2";
+        document.head.append(link);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body class="projekter">
+  <header>
+    <a href="index.html" class="brand" aria-label="Forside">
+      <picture>
+        <source media="(min-width: 900px)" srcset="images/image36.png">
+        <img src="images/logo.png" alt="Emilie Lund Jensen">
+      </picture>
+    </a>
+    <button class="menu-toggle mobile" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
+    <nav id="menu" aria-label="Hovedmenu">
+      <a class="mobile" href="index.html">Forside</a>
+      <a href="projekter.html">Projekter</a>
+      <a class="mobile" href="theitalian.html">Theitalian</a>
+      <a class="mobile" href="surrealisme.html">Surrealisme</a>
+      <a class="mobile" href="dmju.html">DMJU</a>
+      <a class="mobile" href="video.html">Videoteaser</a>
+      <a href="om-mig.html">Om Mig</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Mine projekter</h1>
+    <div class="gallery row g-0">
+      <a class="preview col-12" href="theitalian.html" aria-live="polite">
+        <img src="images/faerdigMenukortTheitalian.png" alt="Menukort ud fra styletile">
+        <span>Grafisk design</span> · Forhåndsvisning
+      </a>
+      <ul class="choices col-12 d-flex flex-column">
+        <li class="d-flex">
+          <button type="button" aria-pressed="true" data-image="images/faerdigMenukortTheitalian.png">
+            Grafisk design<span>Menukort ud fra styletile</span>
+          </button>
+          <a href="theitalian.html" aria-label="Åbn Menukort ud fra styletile"><img src="images/arrow1.svg" alt=""></a>
+        </li>
+        <li class="d-flex">
+          <button type="button" aria-pressed="false" data-image="images/faerdigForsideSurrealisme.png">
+            Webdesign<span>Hjemmeside i surrealisme</span>
+          </button>
+          <a href="surrealisme.html" aria-label="Åbn Hjemmeside i surrealisme"><img src="images/arrow1.svg" alt=""></a>
+        </li>
+        <li class="d-flex">
+          <button type="button" aria-pressed="false" data-image="images/dmjuForside.png">
+            Webdesign<span>Redesign af DMJU</span>
+          </button>
+          <a href="dmju.html" aria-label="Åbn Redesign af DMJU"><img src="images/arrow1.svg" alt=""></a>
+        </li>
+        <li class="d-flex">
+          <button type="button" aria-pressed="false" data-image="images/pigerneLogo.png">
+            Video<span>Videoteaser</span>
+          </button>
+          <a href="video.html" aria-label="Åbn Videoteaser"><img src="images/arrow1.svg" alt=""></a>
+        </li>
+      </ul>
+    </div>
+  </main>
+  <footer>
+    <div class="bubbles" aria-hidden="true"></div>
+    <div class="footer-content">
+      <h2 class="mobile">Emilie Lund Jensen</h2>
+      <h2 class="desktop">Skal vi snakke design?</h2>
+      <a href="tel:+4523965343">TLF: 23 96 53 43</a>
+      <a href="mailto:emilielundjensen@gmail.com">emilielundjensen@gmail.com</a>
+      <div class="social d-flex align-items-center">
+        <img class="mobile" src="images/instagram.svg" alt="Instagram">
+        <img src="images/group1.svg" alt="LinkedIn">
+      </div>
+      <nav class="desktop" aria-label="Sidefod">
+        <a href="projekter.html">Projekter</a>
+        <a href="theitalian.html">Menukort</a>
+        <a href="surrealisme.html">Surrealisme</a>
+        <a href="video.html">Video</a>
+        <a href="dmju.html">DMJU</a>
+        <a href="om-mig.html">Om Mig</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

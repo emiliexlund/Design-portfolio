@@ -1,0 +1,205 @@
+// Fælles navigation
+const header = document.querySelector("header");
+const footer = document.querySelector("footer");
+const desktop = matchMedia("(min-width: 900px)");
+
+const mobileToggle = header.querySelector(".menu-toggle");
+
+function closeMenu() {
+  mobileToggle.setAttribute("aria-expanded", "false");
+}
+
+mobileToggle.addEventListener("click", () => {
+  const open = mobileToggle.getAttribute("aria-expanded") === "true";
+  mobileToggle.setAttribute("aria-expanded", String(!open));
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && mobileToggle.getAttribute("aria-expanded") === "true") {
+    closeMenu();
+    mobileToggle.focus();
+  }
+});
+
+for (const event of ["click", "focusin"]) {
+  document.addEventListener(event, e => {
+    if (!header.contains(e.target)) closeMenu();
+  });
+}
+window.addEventListener("pageshow", closeMenu);
+
+// Mobilprototypen accepterer også et træk på projektknappen.
+const projectLink = document.querySelector(".intro + .intro .pill");
+projectLink?.addEventListener("pointerdown", start => {
+  if (desktop.matches || !start.isPrimary || start.button !== 0) return;
+  projectLink.setPointerCapture(start.pointerId);
+  const finish = end => {
+    if (Math.abs(end.clientX - start.clientX) > 24) projectLink.click();
+  };
+  projectLink.addEventListener("pointerup", finish, { once: true });
+  projectLink.addEventListener("lostpointercapture", () => {
+    projectLink.removeEventListener("pointerup", finish);
+  }, { once: true });
+});
+
+// Første klik vælger projektet, næste klik åbner det. Pilen går altid direkte til siden.
+const preview = document.querySelector(".preview");
+const choices = document.querySelectorAll(".choices button");
+choices.forEach(button => {
+  button.addEventListener("click", () => {
+    const link = button.nextElementSibling;
+    if (button.getAttribute("aria-pressed") === "true") {
+      link.click();
+      return;
+    }
+    choices.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    preview.href = link.href;
+    preview.querySelector("img").src = button.dataset.image;
+    preview.querySelector("img").alt = button.querySelector("span").textContent;
+    preview.querySelector("span").textContent = button.firstChild.textContent.trim();
+  });
+});
+
+const form = document.querySelector("form");
+form?.addEventListener("submit", event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const subject = "Kontakt fra " + data.get("navn");
+  const body = data.get("besked") + "\n\n" + data.get("navn") + "\n" + data.get("email");
+  location.href = form.action + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+});
+
+// Figma-linket bruges også som direkte alternativ til den indlejrede video.
+const film = document.querySelector(".film");
+film?.addEventListener("click", () => {
+  const link = film.nextElementSibling;
+  if (location.protocol === "file:") {
+    link.click();
+    return;
+  }
+  const player = document.createElement("iframe");
+  player.className = "film";
+  player.title = "Pigerne – fiktiv videoteaser";
+  player.allow = "autoplay; fullscreen; picture-in-picture";
+  player.referrerPolicy = "strict-origin-when-cross-origin";
+  player.src = "https://www.youtube-nocookie.com/embed/" + new URL(link.href).pathname.slice(1) + "?autoplay=1&playsinline=1";
+  film.replaceWith(player);
+  player.focus();
+});
+
+// To ens rækker giver et ubrudt loop.
+const logos = document.querySelector(".logos");
+if (logos) logos.after(logos.cloneNode(true));
+
+// Figma-mål i px: fil, x, y, diameter inkl. skygge, bevægelseskurve, sekunder.
+const bubbles = {
+  desktop0: [
+    ["ellipse14.svg",306.39,455.9,90.38,"drift1",4.33333],
+    ["ellipse11.svg",299.57,782.75,90.38,"drift2",4.33333],
+    ["ellipse19.svg",522.09,706.09,90.38,"drift3",4.33333],
+    ["ellipse13.svg",568.59,605.54,90.38,"drift4",4.33333],
+    ["ellipse15.svg",244.84,678.17,119.47,"drift5",4.33333],
+    ["ellipse18.svg",490.55,749.74,119.47,"drift6",4.33333],
+    ["ellipse16.svg",382.81,761.04,75.83,"drift7",4.33333],
+    ["ellipse17.svg",336.71,510.15,256.04,"drift8",4.33333],
+    ["ellipse12.svg",139.6,-227.89,90.38,"drift9",4.33333],
+    ["ellipse20.svg",6.27,-19.73,90.38,"drift10",4.33333],
+    ["ellipse21.svg",22.31,72.14,90.38,"drift11",4.33333],
+    ["ellipse22.svg",209.84,-192.15,119.47,"drift12",4.33333],
+    ["ellipse23.svg",-13.81,-141.81,119.47,"drift1",4.33333],
+    ["ellipse24.svg",101.58,-153.09,75.83,"drift2",4.33333],
+    ["ellipse25.svg",68.4,-86.51,256.04,"drift3",4.33333]
+  ],
+  desktop1: [
+    ["ellipse26.svg",435.5,132.68,90.38,"drift5",4.33333],
+    ["ellipse27.svg",575.29,-55.57,90.38,"drift6",4.33333],
+    ["ellipse28.svg",364.27,-159.78,90.38,"drift7",4.33333],
+    ["ellipse29.svg",260.09,-122.1,90.38,"drift8",4.33333],
+    ["ellipse30.svg",525.02,21.77,119.47,"drift9",4.33333],
+    ["ellipse31.svg",403.04,-203.21,119.47,"drift10",4.33333],
+    ["ellipse32.svg",508.53,-81.9,75.83,"drift11",4.33333],
+    ["ellipse33.svg",273.19,-90.18,256.04,"drift12",4.33333],
+    ["ellipse34.svg",55.26,797.95,90.38,"drift1",4.33333],
+    ["ellipse35.svg",296.99,746.26,90.38,"drift2",4.33333],
+    ["ellipse36.svg",351.01,670.23,90.38,"drift3",4.33333],
+    ["ellipse37.svg",16.8,687.75,119.47,"drift4",4.33333],
+    ["ellipse38.svg",246.32,800.97,119.47,"drift5",4.33333],
+    ["ellipse39.svg",142.38,789.89,75.83,"drift6",4.33333],
+    ["ellipse40.svg",123.58,549.11,256.04,"drift7",4.33333]
+  ],
+  desktop2: [
+    ["ellipse41.svg",-70.4,-337.16,88.28,"drift7",4.33333],
+    ["ellipse42.svg",-260.69,-202.81,88.28,"drift8",4.33333],
+    ["ellipse43.svg",-266.16,-103.41,88.28,"drift9",4.33333],
+    ["ellipse44.svg",-247.12,-331.41,116.58,"drift10",4.33333],
+    ["ellipse45.svg",-124.27,-283.13,74.13,"drift11",4.33333],
+    ["ellipse46.svg",-206.08,-208.84,249.45,"drift12",4.33333]
+  ],
+  mobile2: [
+    ["7-ellipse37.svg",-18.45,-102.22,35,"drift13",9],
+    ["7-ellipse38.svg",-69.8,-61.79,35,"drift14",9],
+    ["7-ellipse39.svg",-71.27,-32.34,35,"drift15",9],
+    ["7-ellipse40.svg",-71.15,-86.76,43,"drift16",9],
+    ["7-ellipse41.svg",-32.91,-85.67,31,"drift17",9],
+    ["7-ellipse42.svg",-58.74,-61.22,82.0,"drift18",9]
+  ],
+  mobile0: [
+    ["ellipse7.svg",21,-78,35,"drift19",9],
+    ["7-ellipse11.svg",73.98,199.24,35,"drift20",9],
+    ["7-ellipse20.svg",106.8,210.23,27.04,"drift20",9],
+    ["ellipse8.svg",-16,-28,35,"drift21",9],
+    ["7-ellipse19.svg",141.6,166.6,35,"drift22",9],
+    ["ellipse9.svg",-12,-7,35,"drift23",9],
+    ["7-ellipse13.svg",136.29,137.67,35,"drift24",9],
+    ["ellipse10.svg",68,-28,35,"drift13",9],
+    ["7-ellipse14.svg",69.29,125.32,35,"drift14",9],
+    ["ellipse5.svg",-1,-67,43,"drift15",9],
+    ["7-ellipse15.svg",57.97,167.93,43,"drift16",9],
+    ["7-ellipse18.svg",120.97,182.97,43,"drift17",9],
+    ["ellipse6.svg",42,-60,31,"drift18",9],
+    ["7-ellipse16.svg",94.34,189.21,31,"drift19",9],
+    ["ellipse4.svg",4.0,-44.0,82.0,"drift20",9],
+    ["7-ellipse17.svg",76.34,114.31,82.0,"drift21",9]
+  ],
+  mobile1: [
+    ["7-ellipse21.svg",30.34,223.35,35,"drift23",9],
+    ["7-ellipse22.svg",86.34,188.35,35,"drift24",9],
+    ["7-ellipse25.svg",92.34,165.35,35,"drift13",9],
+    ["7-ellipse27.svg",10.64,143.33,35,"drift14",9],
+    ["7-ellipse28.svg",105.34,24.57,35,"drift15",9],
+    ["7-ellipse29.svg",12,200,43,"drift16",9],
+    ["7-ellipse43.svg",50.52,213.52,31,"drift17",9],
+    ["7-ellipse34.svg",21.65,142.33,82.0,"drift18",9],
+    ["7-ellipse23.svg",145.71,-37.7,35,"drift19",9],
+    ["7-ellipse24.svg",72.92,-59.08,35,"drift20",9],
+    ["7-ellipse26.svg",58.13,-36.06,35,"drift21",9],
+    ["7-ellipse36.svg",137.93,-67.08,35,"drift21",9],
+    ["7-ellipse30.svg",131.58,-13.63,43,"drift22",9],
+    ["7-ellipse31.svg",96.32,-67.96,43,"drift23",9],
+    ["7-ellipse33.svg",126.11,-39.64,31,"drift24",9],
+    ["7-ellipse35.svg",61.13,-34.52,82.0,"drift13",9]
+  ]
+};
+
+function placeBubbles() {
+  closeMenu();
+  const layers = [...document.querySelectorAll(".art"), footer.querySelector(".bubbles")];
+  layers.forEach((layer, i) => {
+    layer.querySelectorAll(".bubble").forEach(image => image.remove());
+    const group = (desktop.matches ? "desktop" : "mobile") + (layer.classList.contains("bubbles") ? 2 : i);
+    for (const [file, x, y, size, motion, seconds] of bubbles[group]) {
+      const image = new Image();
+      image.className = "bubble";
+      image.alt = "";
+      image.src = "images/" + file;
+      image.style.left = x / 10 + "rem";
+      image.style.top = y / 10 + "rem";
+      image.style.width = size / 10 + "rem";
+      image.style.animationName = motion;
+      image.style.animationDuration = seconds + "s";
+      layer.append(image);
+    }
+  });
+}
+desktop.addEventListener("change", placeBubbles);
+placeBubbles();
