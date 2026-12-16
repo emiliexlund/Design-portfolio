@@ -63,12 +63,17 @@
       </section>
       <section class="result">
         <h2>Færdige produkt</h2>
-        <button type="button" class="film" aria-label="Afspil Pigerne">
-          <picture>
-            <source media="(min-width: 900px)" srcset="images/play-desktop.svg">
-            <img src="images/play-mobile.svg" alt="">
-          </picture>
-        </button>
+        <div class="film">
+          <video id="pigerne" controls playsinline preload="metadata" poster="images/pigerne-poster.png"
+                 src="videos/pigerne.mp4" aria-label="Pigerne – fiktiv videoteaser"></video>
+          <button type="button" class="film-toggle" aria-label="Afspil Pigerne" aria-controls="pigerne" hidden>
+            <picture>
+              <source media="(min-width: 900px)" srcset="images/play-desktop.svg">
+              <img src="images/play-mobile.svg" alt="">
+            </picture>
+          </button>
+          <button type="button" class="film-pause" aria-label="Sæt Pigerne på pause" aria-controls="pigerne"></button>
+        </div>
         <a href="https://youtu.be/jOV2NfzAHVU" target="_blank" rel="noopener">https://youtu.be/jOV2NfzAHVU</a>
       </section>
     </article>

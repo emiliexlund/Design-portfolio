@@ -307,7 +307,7 @@ form button {
   height: 25.3rem;
   padding: 1.1rem 1.2rem 0;
 }
-.preview img { width: 100%; height: 21rem; object-fit: cover; margin-bottom: .9rem; }
+.preview img { width: 100%; height: 21rem; object-fit: contain; margin-bottom: .9rem; }
 .preview span { padding: 0 .7rem 0 .2rem; }
 .choices { border-bottom: .1rem solid; }
 .choices li { min-height: 7.8rem; border-top: .1rem solid; }
@@ -343,16 +343,17 @@ form button {
 article > :not(.result) { margin-inline: var(--margin); }
 .task,.drafts { margin-top: 2rem; }
 .drafts { display: grid; gap: 2rem; }
-.drafts img,.result img { display: block; width: 100%; object-fit: cover; }
+/* Vis hele designet i billedfeltet. Kun udvalgte procesbilleder er beskåret i Figma. */
+.drafts img,.result > img { display: block; width: 100%; object-fit: contain; }
 .theitalian .drafts img { aspect-ratio: 660/434; }
-.theitalian .drafts img:first-child { object-position: center 1%; }
+.theitalian .drafts img:first-child { object-fit: cover; object-position: center 1%; }
 .surrealisme .drafts img { aspect-ratio: 433/322; }
 .dmju .drafts img:first-child { aspect-ratio: 661/976; }
 .dmju .drafts img:nth-child(2) { aspect-ratio: 660/593; }
 .dmju .drafts img:last-child { aspect-ratio: 660/367; }
 .video .drafts img { aspect-ratio: 660/322; object-position: bottom; }
 .video .drafts img:nth-child(3) { aspect-ratio: 660/309; }
-.video .drafts img:last-child { aspect-ratio: 660/509; object-position: top; }
+.video .drafts img:last-child { aspect-ratio: 660/509; object-fit: cover; object-position: top; }
 .role,.result { margin-top: 3.2rem; }
 .role h2 { line-height: 3.5rem; margin-bottom: 1.2rem; }
 .result {
@@ -364,18 +365,31 @@ article > :not(.result) { margin-inline: var(--margin); }
   line-height: 2.1rem;
 }
 .result h2 { font-size: 3.2rem; }
-.result img { aspect-ratio: 1340/833; }
-.surrealisme .result img:last-child { aspect-ratio: 1338/636; }
+.result > img { aspect-ratio: 1340/833; }
+.surrealisme .result img:last-child { aspect-ratio: 1338/835; }
 .dmju .result img { aspect-ratio: 1339/747; }
 .dmju .result img:last-child { aspect-ratio: 1340/597; }
-.film { width: 100%; aspect-ratio: 1341/804; background: black; border: 0; }
-button.film {
-  display: grid;
-  place-items: center;
-  background: black url(images/pigerne-poster.png) center/cover;
+.film { position: relative; width: 100%; aspect-ratio: 1341/804; background: black; }
+.film video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.film-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--paper);
 }
-.film img { width: 6rem; aspect-ratio: 1; }
-.film:focus-visible { outline-offset: -.4rem; }
+.film-toggle img { width: 6rem; margin: auto; }
+.film-pause { display: none; }
+.film button:focus-visible { outline-offset: -.4rem; }
+@media (pointer: coarse) {
+  /* Lad browserens tidslinje og fuldskærmsknap være tilgængelige. */
+  .film-toggle[hidden] + .film-pause {
+    display: block;
+    position: absolute;
+    inset: 0 0 56px;
+    color: var(--paper);
+  }
+}
 .stepper { margin: 4.2rem auto 2.9rem; width: 17.1rem; height: 3.9rem; position: relative; z-index: 1; }
 .stepper a { display: grid; place-items: center; height: 100%; flex: 1; }
 .stepper a:nth-child(2) { flex: 2.2; }
@@ -540,39 +554,38 @@ button.film {
   article > :is(.task,.role) { margin-inline: 16.3rem; }
   .task { margin-top: 12.4rem; min-height: 36rem; }
   .drafts { margin-top: 1.1rem; grid-template-columns: repeat(2,1fr); align-items: start; }
-  .result { margin-top: 13.8rem; padding-block: 6.1rem 3.9rem; gap: 7.9rem; }
+  .result { margin-top: 13.8rem; padding-block: 6.6rem 3.9rem; gap: 7.4rem; }
   .role { margin-top: 13.1rem; min-height: 37.7rem; }
   .role h2 { text-align: left; margin-bottom: 2.6rem; }
-  .result h2 { text-align: left; }
-  .theitalian .result h2 { margin-left: 42.7rem; }
   .surrealisme article { padding-top: 10.5rem; }
   .surrealisme h1 { margin-right: 9.9rem; }
   .surrealisme .task { margin-top: 10.2rem; min-height: 63rem; }
   .surrealisme .drafts img { height: 32.2rem; }
   .surrealisme .drafts { margin-top: 7.9rem; grid-template-columns: repeat(3,1fr); }
-  .surrealisme .result { margin-top: 13.1rem; padding-block: 8.1rem 10.4rem; gap: 3.9rem; }
-  .surrealisme .result h2 { margin: 0 0 1.1rem 44.7rem; }
+  .surrealisme .result { margin-top: 13.1rem; padding-block: 6.9rem 5.6rem; gap: 3.9rem; }
+  .surrealisme .result h2 { margin-bottom: 2.3rem; }
+  .surrealisme .result img:last-child { width: calc(100% - .2rem); }
   .dmju article { padding-top: 9.1rem; }
   .dmju .task { margin-top: 8.8rem; min-height: 62.7rem; }
   .dmju .drafts { margin-top: 7.5rem; row-gap: 1.6rem; }
   .dmju .drafts img:first-child { grid-row: span 2; height: 97.6rem; }
   .dmju .role { margin-right: 11.2rem; margin-top: 13rem; min-height: 31.6rem; }
   .dmju .role h2 { margin-bottom: 2.2rem; }
-  .dmju .result { margin-top: 10.1rem; padding-block: 2.9rem 7.1rem; gap: 4.2rem; }
+  .dmju .result { margin-top: 6.6rem; padding-block: 6.4rem 7.1rem; gap: 4.2rem; }
   .dmju .result img:first-of-type { height: 74.7rem; }
-  .dmju .result h2 { margin: 0 0 1.7rem 44rem; }
+  .dmju .result h2 { margin-bottom: 1.7rem; }
   .video article { padding-top: 10.7rem; }
   .video .task { margin-top: 6.5rem; min-height: 63rem; }
   .video .drafts { margin-top: 3.6rem; row-gap: 7.8rem; }
   .video .drafts img:nth-child(3) { order: 1; }
   .video .role { margin-top: 10.5rem; min-height: 31.4rem; }
   .video .role h2 { margin-bottom: 2rem; }
-  .video .result { min-height: 107rem; margin-top: 26.2rem; gap: 1rem; padding-block: 4rem 4.3rem; font-size: 1rem; line-height: 1.9rem; }
-  .video .result h2 { margin: 0 0 7.5rem 39.058rem; }
+  .video .result { min-height: 107rem; margin-top: 26.2rem; gap: 1rem; padding-block: 6.1rem 4.3rem; font-size: 1rem; line-height: 1.9rem; }
+  .video .result h2 { margin-bottom: 5.4rem; }
   .film { flex: none; }
-  .film img { width: 10.4rem; }
+  .film-toggle img { width: 10.4rem; }
   .stepper { margin: 25.4rem auto 3rem; width: 43.4rem; height: 5.8rem; font-size: 2.4rem; }
-  .surrealisme .stepper { margin-top: 29rem; }
+  .surrealisme .stepper { margin-top: 26.8rem; }
   .dmju .stepper { margin-top: 30.2rem; }
   .video .stepper { margin-top: 31.2rem; }
   .theitalian .stepper { margin-block: 29.4rem 2.6rem; }

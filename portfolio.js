@@ -77,23 +77,39 @@ form?.addEventListener("submit", event => {
   location.href = form.action + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 });
 
-// Figma-linket bruges også som direkte alternativ til den indlejrede video.
-const film = document.querySelector(".film");
-film?.addEventListener("click", () => {
-  const link = film.nextElementSibling;
-  if (location.protocol === "file:") {
-    link.click();
-    return;
+// Brug det originale ikon før afspilning og ved pause.
+const video = document.querySelector("#pigerne");
+const playButton = document.querySelector(".film-toggle");
+if (video && playButton) {
+  function showPlayButton() {
+    video.controls = false;
+    playButton.hidden = false;
+    playButton.setAttribute("aria-label", video.ended ? "Afspil Pigerne igen" : "Afspil Pigerne");
+    if (document.activeElement === video || document.activeElement === pauseButton) {
+      playButton.focus({ preventScroll: true });
+    }
   }
-  const player = document.createElement("iframe");
-  player.className = "film";
-  player.title = "Pigerne – fiktiv videoteaser";
-  player.allow = "autoplay; fullscreen; picture-in-picture";
-  player.referrerPolicy = "strict-origin-when-cross-origin";
-  player.src = "https://www.youtube-nocookie.com/embed/" + new URL(link.href).pathname.slice(1) + "?autoplay=1&playsinline=1";
-  film.replaceWith(player);
-  player.focus();
-});
+
+  function showControls() {
+    video.controls = true;
+    if (document.activeElement === playButton) video.focus({ preventScroll: true });
+    playButton.hidden = true;
+  }
+
+  playButton.addEventListener("click", async () => {
+    try {
+      await video.play();
+    } catch (error) {
+      if (error.name !== "AbortError") showControls();
+    }
+  });
+  const pauseButton = document.querySelector(".film-pause");
+  pauseButton.addEventListener("click", () => video.pause());
+  video.addEventListener("play", showControls);
+  video.addEventListener("pause", showPlayButton);
+  video.addEventListener("ended", showPlayButton);
+  showPlayButton();
+}
 
 // To ens rækker giver et ubrudt loop.
 const logos = document.querySelector(".logos");
