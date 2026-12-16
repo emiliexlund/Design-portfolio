@@ -546,7 +546,6 @@ article > :not(.result) { margin-inline: var(--margin); }
   .software h2 { margin-bottom: 10.8rem; }
   .software .icon { margin-bottom: 2.1rem; }
   .software li,.software li:nth-child(n+4) { min-height: 35.3rem; }
-  .software li:nth-child(8) { order: 1; }
   .image43 { padding: 0; }
 
   article { padding-top: 9.7rem; }
