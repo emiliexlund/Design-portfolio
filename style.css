@@ -318,11 +318,11 @@ form button {
 .choices img { width: 5rem; }
 
 /* Om mig */
-.om-mig h1 { padding: 3.2rem 0 3.5rem; font-size: 3rem; line-height: 3.8rem; }
-.om-mig h1,.process,.result { color: var(--paper); background: var(--wine); }
-.bio { margin: 5.4rem 2rem 2.6rem; gap: 1.6rem; }
+.om-mig h1 { padding: 3.2rem 0 3.3rem; font-size: 3rem; line-height: 3.8rem; }
+.process,.result { color: var(--paper); background: var(--wine); }
+.bio { margin: 0 2rem 7.4rem; gap: 1.6rem; }
 .bio img { object-fit: cover; height: 41.8rem; }
-.bio p { min-height: 34.1rem; }
+.bio p { min-height: 43.2rem; }
 .process,.software { text-align: center; padding: 2.4rem 1rem 0; }
 .process { min-height: 43.3rem; }
 .om-mig :where(main) h2 { max-width: 26.3rem; margin: 0 auto 2.4rem; }
@@ -330,7 +330,7 @@ form button {
 .icon { width: 4.8rem; height: 4.8rem; margin: 0 auto .5rem; overflow: hidden; }
 .icon img { width: 100%; height: 100%; object-fit: cover; }
 .process li { min-height: 15.4rem; }
-.software { padding: 2.5rem 2rem 0; min-height: 91.6rem; }
+.software { padding: 6.7rem 2rem 0; min-height: 89rem; }
 .software li { min-height: 22.6rem; }
 .software li:nth-child(n+4) { min-height: 20rem; }
 .software .icon { width: 6rem; height: 6rem; margin-bottom: .6rem; }
@@ -368,7 +368,14 @@ article > :not(.result) { margin-inline: var(--margin); }
 .surrealisme .result img:last-child { aspect-ratio: 1338/636; }
 .dmju .result img { aspect-ratio: 1339/747; }
 .dmju .result img:last-child { aspect-ratio: 1340/597; }
-.film { width: 100%; aspect-ratio: 1341/804; background: black url(images/pigerne-poster.png) center/cover; border: 0; }
+.film { width: 100%; aspect-ratio: 1341/804; background: black; border: 0; }
+button.film {
+  display: grid;
+  place-items: center;
+  background: black url(images/pigerne-poster.png) center/cover;
+}
+.film img { width: 6rem; aspect-ratio: 1; }
+.film:focus-visible { outline-offset: -.4rem; }
 .stepper { margin: 4.2rem auto 2.9rem; width: 17.1rem; height: 3.9rem; position: relative; z-index: 1; }
 .stepper a { display: grid; place-items: center; height: 100%; flex: 1; }
 .stepper a:nth-child(2) { flex: 2.2; }
@@ -377,7 +384,7 @@ article > :not(.result) { margin-inline: var(--margin); }
 
 @media (min-width: 900px) {
   :root { font-size: min(.69444444vw, 11.5px); --margin: 5rem; }
-  body { max-width: 144rem; font-size: max(16px, 2rem); line-height: 4.5rem; }
+  body { max-width: 144rem; font-size: 3.2rem; line-height: 4.5rem; }
   .mobile, #menu a.mobile { display: none; }
   .desktop { display: block; }
   h1,.projekter h1,.om-mig h1 { font-size: 10rem; line-height: 12.5rem; }
@@ -476,9 +483,12 @@ article > :not(.result) { margin-inline: var(--margin); }
   .art { flex: 0 0 66rem; height: 66.3rem; }
   .art picture img { width: 69.2rem; position: absolute; left: -1.6rem; top: -1.6rem; }
   .copy { align-self: flex-start; margin-top: 5.6rem; }
-  .copy p { max-width: 63.3rem; min-height: 27rem; margin: 1rem 0 3rem; }
+  .copy h2,.copy p { margin-left: .7rem; }
+  .copy p { max-width: 63.3rem; min-height: 36rem; margin-block: 1rem 4rem; }
+  .hero + .intro .pill { transform: translateX(-.3rem); }
   .intro + .intro .copy { margin-top: 1.8rem; }
-  .intro + .intro p { max-width: none; min-height: 37.2rem; margin: 4.3rem 0 5.9rem; }
+  .intro + .intro .copy > :is(h2,p) { margin-inline: .8rem -.8rem; }
+  .intro + .intro p { max-width: none; min-height: 40.5rem; margin-block: 4.3rem 2.2rem; }
   .copy .pill { font-size: 2.4rem; height: 9.1rem; }
   .banner { margin-top: 50.046rem; height: 42.8rem; }
   .logos { flex-basis: 172rem; animation-duration: 14.84728s; }
@@ -510,10 +520,10 @@ article > :not(.result) { margin-inline: var(--margin); }
   .choices span { margin-top: 1.5rem; font-size: 4.8rem; line-height: 6rem; }
   .choices a { width: 8.6rem; }
 
-  .om-mig h1 { background: none; color: inherit; padding: 7.9rem 0 0 35rem; text-align: left; }
-  .bio { margin: 14.1rem 5rem 6.9rem; gap: 2rem; }
-  .bio img { width: 66rem; height: 70.9rem; object-position: center 13.5%; }
-  .bio p { min-height: 73.2rem; }
+  .om-mig h1 { padding: 7.9rem 0 0; }
+  .bio { margin: 14.1rem 3.2rem 7.3rem 5rem; gap: 1.9rem; }
+  .bio img { width: 66rem; height: 85.4rem; object-position: center 26%; }
+  .bio p { min-height: 85.5rem; }
   .process { min-height: 55.4rem; padding: 7.9rem 4rem 0; }
   .om-mig :where(main) h2 { max-width: none; margin-bottom: 7.3rem; }
   .om-mig li p { max-width: 22.6rem; font-size: 1.6rem; line-height: 2.4rem; }
@@ -525,36 +535,42 @@ article > :not(.result) { margin-inline: var(--margin); }
   .software li:nth-child(8) { order: 1; }
   .image43 { padding: 0; }
 
-  article { padding-top: 10.3rem; }
-  .task { margin-top: 10.1rem; min-height: 27rem; }
-  .drafts { margin-top: 10.1rem; grid-template-columns: repeat(2,1fr); align-items: start; }
+  article { padding-top: 9.7rem; }
+  article h1 { font-size: 8.6rem; line-height: 10.8rem; }
+  article > :is(.task,.role) { margin-inline: 16.3rem; }
+  .task { margin-top: 12.4rem; min-height: 36rem; }
+  .drafts { margin-top: 1.1rem; grid-template-columns: repeat(2,1fr); align-items: start; }
   .result { margin-top: 13.8rem; padding-block: 6.1rem 3.9rem; gap: 7.9rem; }
-  .role { margin-top: 17.6rem; min-height: 37.7rem; }
+  .role { margin-top: 13.1rem; min-height: 37.7rem; }
   .role h2 { text-align: left; margin-bottom: 2.6rem; }
-  .surrealisme article { padding-top: 7.8rem; }
-  .surrealisme .task { margin: 11.2rem auto 0; width: 111.4rem; min-height: 63rem; }
+  .result h2 { text-align: left; }
+  .theitalian .result h2 { margin-left: 42.7rem; }
+  .surrealisme article { padding-top: 10.5rem; }
+  .surrealisme h1 { margin-right: 9.9rem; }
+  .surrealisme .task { margin-top: 10.2rem; min-height: 63rem; }
   .surrealisme .drafts img { height: 32.2rem; }
   .surrealisme .drafts { margin-top: 7.9rem; grid-template-columns: repeat(3,1fr); }
-  .surrealisme .result { margin-top: 8.6rem; padding-block: 8.1rem 10.4rem; gap: 3.9rem; }
-  .surrealisme .result h2 { margin-bottom: 1.1rem; }
-  .dmju article { padding-top: 8.8rem; }
-  .dmju .task { margin-top: 7.4rem; min-height: 62.7rem; }
+  .surrealisme .result { margin-top: 13.1rem; padding-block: 8.1rem 10.4rem; gap: 3.9rem; }
+  .surrealisme .result h2 { margin: 0 0 1.1rem 44.7rem; }
+  .dmju article { padding-top: 9.1rem; }
+  .dmju .task { margin-top: 8.8rem; min-height: 62.7rem; }
   .dmju .drafts { margin-top: 7.5rem; row-gap: 1.6rem; }
   .dmju .drafts img:first-child { grid-row: span 2; height: 97.6rem; }
-  .dmju .role { margin-top: 13rem; min-height: 31.6rem; }
+  .dmju .role { margin-right: 11.2rem; margin-top: 13rem; min-height: 31.6rem; }
   .dmju .role h2 { margin-bottom: 2.2rem; }
   .dmju .result { margin-top: 10.1rem; padding-block: 2.9rem 7.1rem; gap: 4.2rem; }
   .dmju .result img:first-of-type { height: 74.7rem; }
-  .dmju .result h2 { margin-bottom: 1.7rem; }
-  .video article { padding-top: 9.8rem; }
-  .video .task { margin-top: 9.6rem; min-height: 45rem; }
-  .video .drafts { margin-top: 12.2rem; row-gap: 7.8rem; }
+  .dmju .result h2 { margin: 0 0 1.7rem 44rem; }
+  .video article { padding-top: 10.7rem; }
+  .video .task { margin-top: 6.5rem; min-height: 63rem; }
+  .video .drafts { margin-top: 3.6rem; row-gap: 7.8rem; }
   .video .drafts img:nth-child(3) { order: 1; }
-  .video .role { margin-top: 18.6rem; min-height: 36.1rem; }
-  .video .role p { max-width: 108.5rem; margin-top: 6.7rem; }
-  .video .result { min-height: 107rem; margin-top: 18.9rem; gap: 1rem; padding-block: 4rem 4.3rem; font-size: 1rem; line-height: 1.9rem; }
-  .video .result h2 { margin-bottom: 7.5rem; }
+  .video .role { margin-top: 10.5rem; min-height: 31.4rem; }
+  .video .role h2 { margin-bottom: 2rem; }
+  .video .result { min-height: 107rem; margin-top: 26.2rem; gap: 1rem; padding-block: 4rem 4.3rem; font-size: 1rem; line-height: 1.9rem; }
+  .video .result h2 { margin: 0 0 7.5rem 39.058rem; }
   .film { flex: none; }
+  .film img { width: 10.4rem; }
   .stepper { margin: 25.4rem auto 3rem; width: 43.4rem; height: 5.8rem; font-size: 2.4rem; }
   .surrealisme .stepper { margin-top: 29rem; }
   .dmju .stepper { margin-top: 30.2rem; }
