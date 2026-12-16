@@ -199,7 +199,16 @@ footer { position: relative; overflow-x: clip; }
 }
 .footer-content h2 { text-align: left; margin-bottom: 2.5rem; }
 .footer-content > a { display: block; width: fit-content; }
-.social { position: absolute; right: 2.1rem; top: 9.4rem; gap: .5rem; }
+.social { position: absolute; right: 2.1rem; top: 9.4rem; }
+/* Udvid trykfladen uden at flytte LinkedIn-ikonet. */
+.social a::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+}
 .social img { width: 3.2rem; }
 .bubbles { position: absolute; right: 0; top: .2rem; pointer-events: none; }
 .bubble { position: absolute; animation: linear infinite; }
@@ -368,11 +377,12 @@ article > :not(.result) { margin-inline: var(--margin); }
 
 @media (min-width: 900px) {
   :root { font-size: min(.69444444vw, 11.5px); --margin: 5rem; }
-  body { max-width: 144rem; font-size: 3.2rem; line-height: 4.5rem; }
+  body { max-width: 144rem; font-size: max(16px, 2rem); line-height: 4.5rem; }
   .mobile, #menu a.mobile { display: none; }
   .desktop { display: block; }
   h1,.projekter h1,.om-mig h1 { font-size: 10rem; line-height: 12.5rem; }
-  h2,.role h2,.result h2 { font-size: 6.4rem; line-height: 8rem; }
+  h2 { font-size: 6.4rem; line-height: 8rem; }
+  .copy h2,.role h2,.result h2 { font-size: 5.5rem; line-height: 6.9rem; }
   header {
     height: 15.5rem;
     padding: 0 7.3rem 0 5rem;
@@ -457,19 +467,20 @@ article > :not(.result) { margin-inline: var(--margin); }
   }
   .bubbles { top: 0; }
 
-  .hero { height: 68.2rem; padding: 2.75rem 5rem 0; }
-  .hero h1 { text-align: left; font-size: 18.7rem; line-height: 20.9rem; }
+  .hero { height: 73.8rem; padding: 2.02rem 5rem 0; }
+  .hero h1 { text-align: left; font-size: 18.7rem; line-height: 22.616rem; }
   .portrait,.edge { position: absolute; bottom: 0; left: 88.6rem; width: 74rem; }
   .edge { width: 5.7rem; left: 103.7rem; }
-  .intro { margin: 26.8rem 5rem 0; min-height: 66.3rem; gap: 4.7rem; }
-  .intro + .intro { margin-top: 45.6rem; gap: 2rem; }
+  .intro { margin: 37.8rem 5rem 0; min-height: 66.3rem; gap: 2rem; }
+  .intro + .intro { margin-top: 57.5rem; }
   .art { flex: 0 0 66rem; height: 66.3rem; }
   .art picture img { width: 69.2rem; position: absolute; left: -1.6rem; top: -1.6rem; }
-  .copy h2 { font-size: 6.4rem; line-height: 8rem; }
-  .copy p { min-height: 41.1rem; margin: 2.1rem 0 2.5rem; }
-  .intro + .intro p { min-height: 37.2rem; margin: 3.2rem 0 5.9rem; }
+  .copy { align-self: flex-start; margin-top: 5.6rem; }
+  .copy p { max-width: 63.3rem; min-height: 27rem; margin: 1rem 0 3rem; }
+  .intro + .intro .copy { margin-top: 1.8rem; }
+  .intro + .intro p { max-width: none; min-height: 37.2rem; margin: 4.3rem 0 5.9rem; }
   .copy .pill { font-size: 2.4rem; height: 9.1rem; }
-  .banner { margin-top: 33.3rem; height: 42.8rem; }
+  .banner { margin-top: 50.046rem; height: 42.8rem; }
   .logos { flex-basis: 172rem; animation-duration: 14.84728s; }
   .logos img { height: 20.2rem; }
   .logos img:first-child { width: 36.1rem; margin-left: 0; }
@@ -477,10 +488,10 @@ article > :not(.result) { margin-inline: var(--margin); }
   .logos img:nth-child(3) { width: 65.8rem; margin-left: 10.9rem; }
   .logos img:last-child { width: 20.6rem; height: 20.2rem; margin-left: 9.1rem; }
   .contact { width: 111.4rem; margin: 10.3rem auto 0; padding-bottom: 44.7rem; }
-  .contact p:first-of-type { text-align: left; width: auto; margin: 10.8rem 0 9.1rem; }
+  .contact p:first-of-type { text-align: left; width: auto; min-height: 13.5rem; margin: 10.8rem 0 9.1rem; }
   .details { border-width: .3rem; padding: 7rem 0 8rem; gap: 2.2rem; }
   .contact p:last-of-type { margin: 7.9rem auto 7.3rem; max-width: none; }
-  form { border-radius: 4.2rem; padding: 4.6rem 6.5rem 4.3rem; font-size: 3.2rem; line-height: 4.5rem; }
+  form { border-radius: 4.2rem; padding: 4.6rem 6.5rem 4.3rem; font-size: inherit; line-height: 4.5rem; }
   form .row { gap: 6.1rem; margin-bottom: 6.1rem; }
   label { text-indent: 1.5rem; }
   input,textarea,form button { padding: 2.4rem 1.5rem; margin-top: .7rem; height: 9.3rem; border-radius: 1.6rem; }
@@ -517,34 +528,37 @@ article > :not(.result) { margin-inline: var(--margin); }
   article { padding-top: 10.3rem; }
   .task { margin-top: 10.1rem; min-height: 27rem; }
   .drafts { margin-top: 10.1rem; grid-template-columns: repeat(2,1fr); align-items: start; }
-  .result { margin-top: 13.8rem; padding-block: 6.1rem 3.9rem; gap: 6.8rem; }
+  .result { margin-top: 13.8rem; padding-block: 6.1rem 3.9rem; gap: 7.9rem; }
   .role { margin-top: 17.6rem; min-height: 37.7rem; }
-  .role h2 { text-align: left; margin-bottom: 1.5rem; }
+  .role h2 { text-align: left; margin-bottom: 2.6rem; }
   .surrealisme article { padding-top: 7.8rem; }
   .surrealisme .task { margin: 11.2rem auto 0; width: 111.4rem; min-height: 63rem; }
   .surrealisme .drafts img { height: 32.2rem; }
   .surrealisme .drafts { margin-top: 7.9rem; grid-template-columns: repeat(3,1fr); }
   .surrealisme .result { margin-top: 8.6rem; padding-block: 8.1rem 10.4rem; gap: 3.9rem; }
+  .surrealisme .result h2 { margin-bottom: 1.1rem; }
   .dmju article { padding-top: 8.8rem; }
   .dmju .task { margin-top: 7.4rem; min-height: 62.7rem; }
   .dmju .drafts { margin-top: 7.5rem; row-gap: 1.6rem; }
   .dmju .drafts img:first-child { grid-row: span 2; height: 97.6rem; }
   .dmju .role { margin-top: 13rem; min-height: 31.6rem; }
-  .dmju .role h2 { margin-bottom: 1.1rem; }
+  .dmju .role h2 { margin-bottom: 2.2rem; }
   .dmju .result { margin-top: 10.1rem; padding-block: 2.9rem 7.1rem; gap: 4.2rem; }
   .dmju .result img:first-of-type { height: 74.7rem; }
-  .dmju .result h2 { margin-bottom: .6rem; }
+  .dmju .result h2 { margin-bottom: 1.7rem; }
   .video article { padding-top: 9.8rem; }
   .video .task { margin-top: 9.6rem; min-height: 45rem; }
   .video .drafts { margin-top: 12.2rem; row-gap: 7.8rem; }
   .video .drafts img:nth-child(3) { order: 1; }
   .video .role { margin-top: 18.6rem; min-height: 36.1rem; }
-  .video .role p { max-width: 108.5rem; margin-top: 5.6rem; }
+  .video .role p { max-width: 108.5rem; margin-top: 6.7rem; }
   .video .result { min-height: 107rem; margin-top: 18.9rem; gap: 1rem; padding-block: 4rem 4.3rem; font-size: 1rem; line-height: 1.9rem; }
-  .video .result h2 { margin-bottom: 6.4rem; }
+  .video .result h2 { margin-bottom: 7.5rem; }
   .film { flex: none; }
   .stepper { margin: 25.4rem auto 3rem; width: 43.4rem; height: 5.8rem; font-size: 2.4rem; }
-  .video .stepper { margin-top: 27.8rem; }
+  .surrealisme .stepper { margin-top: 29rem; }
+  .dmju .stepper { margin-top: 30.2rem; }
+  .video .stepper { margin-top: 31.2rem; }
   .theitalian .stepper { margin-block: 29.4rem 2.6rem; }
   .stepper a:nth-child(2) { flex: 4; }
   .stepper img { width: 4rem; }
