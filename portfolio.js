@@ -63,7 +63,7 @@ choices.forEach(button => {
     choices.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
     preview.href = link.href;
     preview.querySelector("img").src = button.dataset.image;
-    preview.querySelector("img").alt = button.querySelector("span").textContent;
+    preview.querySelector("img").alt = button.dataset.alt;
     preview.querySelector("span").textContent = button.firstChild.textContent.trim();
   });
 });
@@ -111,9 +111,13 @@ if (video && playButton) {
   showPlayButton();
 }
 
-// To ens rækker giver et ubrudt loop.
+// Kun den første logorække skal læses op.
 const logos = document.querySelector(".logos");
-if (logos) logos.after(logos.cloneNode(true));
+if (logos) {
+  const copy = logos.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true");
+  logos.after(copy);
+}
 
 // Figma-mål i px: fil, x, y, diameter inkl. skygge, bevægelseskurve, sekunder.
 const bubbles = {
